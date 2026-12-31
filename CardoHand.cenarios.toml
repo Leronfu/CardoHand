@@ -1,0 +1,89 @@
+# NeoSim automated test scenarios for CardoHand (CardoFlipMultiBoard)
+# Run:
+#   pcbsim testar CardoHand.cenarios.toml
+#
+# Note: Electrical resistance/continuity scenarios run without QEMU; transient
+# firmware scenarios require QEMU support for the target MCU (see firmware/README.md).
+
+formato = "cenarios"
+versao = 1
+projeto = "CardoHand.pcb_sim"
+duracao_s = 1
+
+[[cenario]]
+nome = "Passives, pulls, divider and coil damping resistances"
+
+[[cenario.espera]]
+resistencia = ["R9.1", "R9.2"]
+min_ohm = 440
+max_ohm = 500
+
+[[cenario.espera]]
+resistencia = ["R10.1", "R10.2"]
+min_ohm = 8
+max_ohm = 12
+
+[[cenario.espera]]
+resistencia = ["R11.1", "R11.2"]
+min_ohm = 90
+max_ohm = 110
+
+# In-circuit resistance: R15 (22k) || (R14 100k + R23 6.8k) = 18.2 kΩ
+[[cenario.espera]]
+resistencia = ["R15.1", "R15.2"]
+min_ohm = 17000
+max_ohm = 19500
+
+# In-circuit resistance: R23 (6.8k) || circuit path (~25.5k) = 5.37 kΩ
+[[cenario.espera]]
+resistencia = ["R23.1", "R23.2"]
+min_ohm = 4800
+max_ohm = 6000
+
+[[cenario.espera]]
+resistencia = ["R16.1", "R16.2"]
+min_ohm = 9000
+max_ohm = 11000
+
+[[cenario.espera]]
+resistencia = ["R17.1", "R17.2"]
+min_ohm = 9000
+max_ohm = 11000
+
+[[cenario.espera]]
+resistencia = ["R20.1", "R20.2"]
+min_ohm = 42000
+max_ohm = 52000
+
+[[cenario]]
+nome = "Power LED and rail voltages"
+
+[[cenario.espera]]
+tensao = "GROVE_5V"
+min_v = 4.8
+max_v = 5.2
+
+[[cenario.espera]]
+tensao = "+5V_SYS"
+min_v = 4.4
+max_v = 4.9
+
+[[cenario.espera]]
+tensao = "ESP32_5V"
+min_v = 4.0
+max_v = 4.7
+
+[[cenario.espera]]
+tensao = "+3V3_AUX"
+min_v = 3.15
+max_v = 3.45
+
+[[cenario.espera]]
+tensao = "VREF"
+min_v = 1.55
+max_v = 1.75
+
+[[cenario.espera]]
+ref = "D3"
+campo = "aceso"
+valor = true

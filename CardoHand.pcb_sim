@@ -1,0 +1,101 @@
+# NeoSim (pcbsim) simulation project for CardoHand (CardoFlipMultiBoard v1.3+)
+# Run:
+#   pcbsim validar CardoHand.pcb_sim
+#   pcbsim testar-placa CardoHand.pcb_sim
+#   pcbsim spice CardoHand.pcb_sim --correr
+#   pcbsim simular CardoHand.pcb_sim
+#
+# Note on NeoSim 0.1.0:
+#   Bundled QEMU is qemu-system-xtensa (classic ESP32, ESP32-S3, STM32).
+#   ESP32-C3 (RISC-V) firmware is NOT executed inside NeoSim QEMU yet — NeoSim
+#   simulates the entire rest of the PCB electrically while U2 GPIOs can be
+#   toggled manually (0 / 1 / Z) in the panel, or compiled/flashed directly
+#   onto real ESP32-C3 Super Mini hardware via PlatformIO (`firmware/`).
+
+formato = "pcb_sim"
+versao = 1
+nome = "CardoHand"
+notas = "Cardputer Zero 78x49mm 2L expansion: ESP32-C3 Super Mini + NRF24L01+ 8-pin + 125kHz LF RFID (36x30mm CW/CW coil)"
+
+[placa]
+esquematico = "CardoFlipMultiBoard.kicad_sch"
+pcb = "CardoFlipMultiBoard.kicad_pcb"
+ligacoes = "cobre"
+
+[firmware]
+pasta = "firmware"
+env = "esp32-c3-supermini"
+
+# --- External host connections (M5Stack Cardputer Zero side Grove HY2.0-4P) ---
+
+[[externo]]
+id = "J1"
+tipo = "fonte"
+conector = "J1.2"
+nome = "Cardputer Zero Grove 5V"
+ligado = true
+origem = "auto"
+
+[externo.parametros]
+tensao_v = 5.0
+corrente_max_a = 1.0
+
+[[externo]]
+id = "J1.3"
+tipo = "sinal"
+conector = "J1.3"
+nome = "GROVE_SDA (I2C -> GPIO20)"
+ligado = true
+origem = "auto"
+
+[[externo]]
+id = "J1.4"
+tipo = "sinal"
+conector = "J1.4"
+nome = "GROVE_SCL (I2C -> GPIO21)"
+ligado = true
+origem = "auto"
+
+# --- Custom part models (datasheet values, zero missing-library warnings) ---
+
+# TI LMV358 datasheet: 1 MHz GBW, 1 V/us slew, RRIO output (~65 mV dropout), ~210 uA Iq, 5.5 V abs max
+[[peca]]
+id = "LMV358"
+tipo = "ampop"
+descricao = "Dual low-voltage rail-to-rail op-amp (demodulator 10x AC amp + VREF buffer)"
+prioridade = 120
+reconhecer.valor = ["LMV358"]
+pinos = { vcc = ["#8"], vee = ["#4"] }
+unidades = [{ mais = ["#3"], menos = ["#2"], saida = ["#1"] }, { mais = ["#5"], menos = ["#6"], saida = ["#7"] }]
+eletrico = { gbw_hz = 1.0e6, slew_v_us = 1.0, ganho_malha_aberta = 1.0e5, queda_alta_v = 0.065, queda_baixa_v = 0.065, r_saida_ohm = 50, i_q_a = 210e-6, v_max_alim_v = 5.5 }
+
+# ESP32-C3 Super Mini DevKit (Espressif ESP32-C3 datasheet + onboard 3.3V LDO)
+[[peca]]
+id = "ESP32-C3_SuperMini"
+tipo = "mcu"
+descricao = "ESP32-C3 Super Mini flat SMD module (USB-C, 10 safe GPIOs, no strapping conflicts)"
+prioridade = 120
+reconhecer.valor = ["ESP32-C3_SuperMini", "ESP32-C3"]
+pinos = { alimentacao = ["3V3"], massa = ["GND"], entrada = ["5V"] }
+
+[peca.eletrico]
+v_io_v = 3.3
+r_saida_ohm = 25
+i_rec_a = 0.02
+i_max_a = 0.04
+v_max_pino_v = 3.6
+v_min_alim_v = 3.0
+v_max_alim_v = 3.6
+i_pico_a = 0.35
+i_ativo_a = 0.045
+regulador = { vout_v = 3.3, dropout_v = 0.3, i_max_a = 0.5 }
+
+# Nordic nRF24L01+ PS v1.0: 1.9-3.6V supply (abs max 3.6V), ~13.5 mA RX / ~11.3 mA TX @ 0 dBm
+[[peca]]
+id = "NRF24L01Plus_2x4"
+tipo = "ci"
+descricao = "NRF24L01+ 2.4 GHz transceiver module (8-pin, 2x4 @ 2.54 mm)"
+prioridade = 120
+reconhecer.valor = ["NRF24L01\\+_2x4", "NRF24L01\\+"]
+pinos = { vcc = ["VCC", "#2"], gnd = ["GND", "#1"] }
+eletrico = { v_max_alim_v = 3.6, icc_a = 0.0135 }

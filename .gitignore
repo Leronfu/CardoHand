@@ -19,3 +19,7 @@ __pycache__/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# NeoSim / PlatformIO local outputs
+.pcbsim/
+firmware/.pio/

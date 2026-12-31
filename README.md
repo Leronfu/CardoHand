@@ -97,6 +97,23 @@ Strapping-пины `GPIO2`, `GPIO8`, `GPIO9` и вывод `3V3` **не подк
 
 ---
 
+## Симуляция в NeoSim (`pcbsim`) и тестовая прошивка
+
+Проект полностью подготовлен к проверке и симуляции в **NeoSim** (`pcbsim`):
+- Файл проекта: [CardoHand.pcb_sim](CardoHand.pcb_sim) (`65 / 65` распознанных компонентов с моделями `LMV358`, `ESP32-C3_SuperMini`, `NRF24L01Plus_2x4`)
+- Автоматические сценарии: [CardoHand.cenarios.toml](CardoHand.cenarios.toml)
+- Тестовая прошивка PlatformIO/Arduino: [firmware/src/main.cpp](firmware/src/main.cpp) и руководство [firmware/README.md](firmware/README.md)
+
+```bash
+pcbsim validar CardoHand.pcb_sim
+pcbsim testar-placa CardoHand.pcb_sim
+pcbsim testar CardoHand.cenarios.toml
+```
+
+> В **NeoSim 0.1.0** встроенный QEMU (`qemu-system-xtensa`) запускает классический ESP32, ESP32-S3 и STM32, но пока не эмулирует **ESP32-C3 (RISC-V)** — поэтому в NeoSim проверяется вся остальная плата с ручным управлением выводами `U2` (плюс в [firmware/platformio.ini](firmware/platformio.ini) добавлено окружение `esp32s3-neosim` для сухого прогона логики).
+
+---
+
 ## Полная пересборка из скриптов
 
 Требуются **KiCad 10** (`kicad-cli`) и **Python 3.9+** (`numpy` для расчёта индуктивности):
