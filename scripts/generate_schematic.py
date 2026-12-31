@@ -678,9 +678,9 @@ def main():
     sch.place_part("Q1", "Transistor_FET:AO3400A", "AO3400A", "Package_TO_SOT_SMD:SOT-23", 226.06, 121.92,
                    nets={"1": "Q1_G", "2": "GND", "3": "DRV_PRE"}, lcsc="C20917", stub=3.81,
                    ref_offset=(4.5, -3.5), val_offset=(4.5, 2.5), desc="3.3V->5V driver inverter")
-    sch.place_part("R9", "Device:R", "470", "Resistor_SMD:R_0603_1608Metric", 243.84, 114.30,
-                   nets={"1": "+5V_SYS", "2": "DRV_PRE"}, lcsc="C23179", stub=2.54,
-                   ref_offset=(4.0, -1.2), val_offset=(4.0, 1.2))
+    sch.place_part("R9", "Device:R", "470", "Resistor_SMD:R_1206_3216Metric", 243.84, 114.30,
+                   nets={"1": "+5V_SYS", "2": "DRV_PRE"}, lcsc="C4502", stub=2.54,
+                   ref_offset=(4.0, -1.2), val_offset=(4.0, 1.2), desc="0.25W pull-up (low heating)")
     sch.place_part("Q2", "Transistor_BJT:MMBT3904", "MMBT3904", "Package_TO_SOT_SMD:SOT-23", 264.16, 114.30,
                    nets={"1": "DRV_PRE", "2": "DRV_OUT", "3": "+5V_SYS"}, lcsc="C20526", stub=2.54,
                    ref_offset=(4.5, -3.0), val_offset=(4.5, 2.5), desc="Push-pull NPN high-side follower")

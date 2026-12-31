@@ -22,7 +22,7 @@ C5,"10uF_16V","Capacitor_SMD:C_0805_2012Metric","C15850","NO","NRF24 bulk decoup
 C6,"100nF","Capacitor_SMD:C_0603_1608Metric","C14663","NO","NRF24 HF bypass"
 R8,"100","Resistor_SMD:R_0603_1608Metric","C22775","NO",""
 Q1,"AO3400A","Package_TO_SOT_SMD:SOT-23","C20917","NO","3.3V->5V driver inverter"
-R9,"470","Resistor_SMD:R_0603_1608Metric","C23179","NO",""
+R9,"470","Resistor_SMD:R_1206_3216Metric","C4502","NO","0.25W pull-up (low heating)"
 Q2,"MMBT3904","Package_TO_SOT_SMD:SOT-23","C20526","NO","Push-pull NPN high-side follower"
 Q3,"MMBT3906","Package_TO_SOT_SMD:SOT-23","C2145","NO","Push-pull PNP low-side follower"
 R10,"10","Resistor_SMD:R_0805_2012Metric","C17415","NO","Series tank damping resistor"

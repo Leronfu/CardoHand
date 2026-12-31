@@ -434,7 +434,7 @@ PLACEMENT: dict[str, tuple[float, float, float]] = {
     # 125 kHz Driver Stage (left of H1=25,2)
     "R8": (13.60, 3.40, 0),    # 100R Q1 gate
     "Q1": (14.40, 7.00, 0),    # AO3400A
-    "R9": (18.40, 3.40, 0),    # 470R DRV_PRE PU
+    "R9": (18.40, 3.00, 0),    # 470R 1206 0.25W DRV_PRE PU (low heating)
     "Q2": (18.80, 7.00, 0),    # MMBT3904
     "Q3": (23.20, 7.00, 0),    # MMBT3906
     "R10": (15.40, 10.60, 0),  # 10R damping -> COIL_1
