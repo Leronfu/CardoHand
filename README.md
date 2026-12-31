@@ -1,0 +1,123 @@
+# CardoHand — Expansion PCB for M5Stack Cardputer Zero
+
+[![Software License: GPL v3](https://img.shields.io/badge/Software-GPLv3+-blue.svg)](LICENSE)
+[![Hardware License: CERN-OHL-S v2](https://img.shields.io/badge/Hardware-CERN--OHL--S--2.0-green.svg)](LICENSE-HARDWARE)
+[![KiCad 10](https://img.shields.io/badge/KiCad-10.0-314CB0.svg)](https://www.kicad.org/)
+
+Компактная **2-слойная плата расширения (`78.0 × 49.0 мм`, FR-4, 1.6 мм, JLCPCB)** для **M5Stack Cardputer Zero**, объединяющая:
+1. **ESP32-C3 Super Mini** (SMD-монтаж, связь с хостом по I2C через боковой Grove `HY2.0-4P`)
+2. **NRF24L01+ 8-pin** (2.4 ГГц, монтаж в `Ø1.0 мм` PTH с обрезкой выводов заподлицо со стороны `B.Cu`)
+3. **125 кГц LF RFID** (чтение/запись/эмуляция EM4100 / HID Prox / Indala) с **2-слойной планарной спиральной PCB-катушкой** (`36 × 30 мм`, 80 витков `CW/CW`)
+4. **Независимое питание `3.3 В` (`AP2112K-3.3`, 600 мА)** и **защита от обратного питания (`B5819W`)** при прошивке по USB-C
+
+![CardoHand v1.3 Top 3D Render](jlcpcb/renders/pcb_3d_top.png)
+
+![CardoHand v1.3 Bottom 3D Render](jlcpcb/renders/pcb_3d_bottom.png)
+
+---
+
+## Статус проверки (v1.3)
+
+| Проверка | Результат |
+| --- | --- |
+| **ERC (KiCad 10)** | `0 violations` |
+| **DRC (`--schematic-parity`)** | `0 errors`, `0 warnings`, `0 schematic parity issues` |
+| **Подключение компонентов** | `169 / 169` контактных площадок разведены (в т.ч. `COIL_1`, `TANK_NODE`, `SPI`, `I2C`, `+3V3_AUX`) |
+| **3D STEP-экспорт** | Полная модель [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step) (`3.0 МБ`, все модели в формате `.step`) |
+| **Симуляция 125 кГц** | Python RK4 transient + AC sweep: `16 / 16` чистых фронтов на выходе компаратора |
+
+> **Примечание по заливкам:** все 169/169 выводов компонентов подключены; DRC отмечает изолированные фрагменты декоративной заливки `GND_POUR_F.Cu`, не влияющие на электрическую связность (при желании перед заказом можно вручную добавить дополнительные переходные отверстия `GND`).
+
+---
+
+## Механика и габариты
+
+- **Размер платы:** `78.0 × 49.0 мм` (уменьшена на `2 мм` сверху и по `3 мм` слева, справа и снизу относительно задней крышки `84 × 54 мм` Cardputer Zero; верхний вырез убран).
+- **Скругления:** `R2.0 мм` сверху, `R3.0 мм` снизу.
+- **Крепёжные отверстия M2 (NPTH, `Ø2.2 мм`, keep-out `Ø4.8 мм`):**
+  - `H1 = (25.00, 2.00) мм`
+  - `H2 = (53.00, 2.00) мм`
+  - Межцентровое расстояние `28.00 мм`, точно соответствует верхнему ряду отверстий из `CardputerZero.stl`.
+- **Обратная сторона (`B.Cu`):** полностью плоская (`0` компонентов). При сборке наклеить **ферритовый лист `0.2–0.3 мм`** под зоной катушки и **подрезать выводы `NRF24L01+` заподлицо**.
+- Подробные замеры корпуса: [mechanics.md](mechanics.md).
+
+---
+
+## Интерфейс с Cardputer Zero (Grove `J1`, HY2.0-4P, левый край)
+
+| Пин | Цепь | Назначение |
+| --- | --- | --- |
+| `1` | `GND` | Общий провод |
+| `2` | `GROVE_5V` | Вход `5 В` (через `D1 B5819W` → `+5V_SYS`) |
+| `3` | `GROVE_SDA` | I2C SDA → `ESP32-C3 GPIO20` |
+| `4` | `GROVE_SCL` | I2C SCL → `ESP32-C3 GPIO21` |
+
+*(На плате предусмотрены DNP-площадки `R1`, `R2` `4.7 kΩ` для опциональной подтяжки I2C.)*
+
+---
+
+## Распределение GPIO (ESP32-C3 Super Mini)
+
+Strapping-пины `GPIO2`, `GPIO8`, `GPIO9` и вывод `3V3` **не подключены** — исключены конфликты загрузки и перегрузка встроенного LDO.
+
+| GPIO | Пин U2 | Цепь | Назначение |
+| --- | --- | --- | --- |
+| `GPIO0` | `9` | `RFID_EMU_MOD` | Управление MOSFET эмуляции `Q4` |
+| `GPIO1` | `10` | `RFID_DEMOD_RX` | Выход компаратора демодулятора `U5A` |
+| `GPIO3` | `11` | `RFID_125K_PWM` | Несущая 125 кГц на драйвер `Q1/Q2/Q3` |
+| `GPIO4` | `13` | `NRF_SCK` | SPI SCK для `NRF24L01+` |
+| `GPIO5` | `1` | `NRF_MISO` | SPI MISO |
+| `GPIO6` | `2` | `NRF_MOSI` | SPI MOSI |
+| `GPIO7` | `3` | `NRF_CSN` | SPI Chip Select |
+| `GPIO10` | `4` | `NRF_CE` | NRF24 Chip Enable |
+| `GPIO20` | `7` | `GROVE_SDA` | Хост-связь I2C SDA |
+| `GPIO21` | `8` | `GROVE_SCL` | Хост-связь I2C SCL |
+
+---
+
+## 125 кГц LF RFID и симуляция
+
+- **Катушка `L1` (`PlanarCoil_125kHz_2L`):** `36.0 × 30.0 мм`, 2 слоя (`F.Cu` + `B.Cu`), `40` витков/слой (`80` всего), `w = 0.15 мм / s = 0.13 мм`, одинаковое направление намотки **CW / CW** (подтверждено `CCW_segs = 0` на обоих слоях).
+- **Расчёт по 3D-формуле Неймана (свободный воздух):** `L = 149.89 мкГн`, `R_dc = 23.28 Ом`, `Q @ 125 кГц = 5.06`, `C_res = 10.82 нФ`.
+- **С ферритовым листом `0.2–0.3 мм` (`+20%`):** `L ≈ 179.9 мкГн`, `C_res ≈ 9.01 нФ`.
+- **Делитель огибающей (найден и исправлен при симуляции):** `R15 = 22 kΩ` + `R23 = 6.8 kΩ` (`0.236×`), `C12 = 4.7 nF`, ФНЧ ОУ `C16 = 47 pF || R19 = 100 kΩ`, гистерезис компаратора `R20 = 47 kΩ` (`~70 мВ`).
+- **Контрольные точки:** `TP1 (3V3)`, `TP2 (GND)`, `TP3 (125K_PWM)`, `TP4 (TANK_ENV)`, `TP5 (DEMOD_OUT)`.
+
+![125 kHz Simulation Waveforms](simulation/rfid_125khz_waveforms.png)
+
+Готовый SPICE-нетлист для `ngspice` / `LTspice`: [simulation/rfid_125khz_sim.cir](simulation/rfid_125khz_sim.cir).
+
+---
+
+## Файлы для производства (JLCPCB)
+
+- Gerber + Drill ZIP: [jlcpcb/CardoFlipMultiBoard_JLCPCB_Gerbers.zip](jlcpcb/CardoFlipMultiBoard_JLCPCB_Gerbers.zip)
+- BOM (JLCPCB): [jlcpcb/CardoFlipMultiBoard_BOM_JLCPCB.csv](jlcpcb/CardoFlipMultiBoard_BOM_JLCPCB.csv) *(проверьте актуальный LCSC-код для `C8 = 1.5 nF 100V C0G 0805`, помечен `CHECK_LCSC`)*
+- CPL (Pick & Place, верх): [jlcpcb/CardoFlipMultiBoard_CPL_JLCPCB.csv](jlcpcb/CardoFlipMultiBoard_CPL_JLCPCB.csv)
+- 3D STEP платы: [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step)
+- Схема PDF: [jlcpcb/renders/CardoFlipMultiBoard_schematic.pdf](jlcpcb/renders/CardoFlipMultiBoard_schematic.pdf)
+
+---
+
+## Полная пересборка из скриптов
+
+Требуются **KiCad 10** (`kicad-cli`) и **Python 3.9+** (`numpy` для расчёта индуктивности):
+
+```bash
+python3 scripts/generate_footprints.py
+python3 scripts/generate_schematic.py
+kicad-cli sch erc --format json --output /tmp/erc.json CardoFlipMultiBoard.kicad_sch
+python3 scripts/build_pcb.py
+python3 scripts/autoroute_2l.py
+kicad-cli pcb drc --schematic-parity --refill-zones --save-board --format json --output /tmp/drc.json CardoFlipMultiBoard.kicad_pcb
+python3 scripts/simulate_rfid_125khz.py
+```
+
+---
+
+## Лицензии (строгий copyleft)
+
+Чтобы все производные разработки (как аппаратные, так и программные) оставались открытыми:
+- **Программное обеспечение, скрипты, симуляция и будущие прошивки** (`scripts/`, `simulation/`, `*.py`, firmware): **[GNU General Public License v3.0 or later (`GPL-3.0-or-later`)](LICENSE)**.
+- **Аппаратная часть, схемы, PCB и собственные 3D-модели** (`*.kicad_*`, `Custom.kicad_sym`, `footprints.pretty/`, `jlcpcb/`, `mechanics.md`): **[CERN Open Hardware Licence Version 2 — Strongly Reciprocal (`CERN-OHL-S-2.0`)](LICENSE-HARDWARE)**.
+- Сторонние 3D-модели перечислены в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

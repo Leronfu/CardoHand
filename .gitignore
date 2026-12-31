@@ -1,0 +1,21 @@
+# KiCad lock, backup, and temporary files
+*.lck
+~*.lck
+*-backups/
+.history/
+*-unsaved-*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+*.tmp
+*.bak
+*.swp
+nvim.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS metadata
+.DS_Store
+Thumbs.db

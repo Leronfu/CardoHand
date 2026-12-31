@@ -1,0 +1,88 @@
+* CardoHand v1.3 - 125 kHz LF RFID Subsystem (ngspice / LTspice)
+* 2-Layer Planar Spiral Coil: 36x30mm, 80 turns CW/CW, w/s=0.15/0.13mm
+* Free-air: L=149.89 uH, Rdc=23.28 ohm, Q=5.06, Cres=10.82 nF
+* With 0.2-0.3mm ferrite sheet (+20%): L~179.9 uH, Cres~9.01 nF
+
+.param F_CARRIER=125k
+.param L_COIL=149.89u
+.param R_COIL=23.28
+.param C_TANK=8.3n
+
+* Power supplies
+V5 +5V_SYS 0 DC 5.0
+V3 +3V3_AUX 0 DC 3.3
+
+* 125 kHz PWM input from ESP32-C3 GPIO3
+VPWM RFID_125K_PWM 0 PULSE(0 3.3 0 20n 20n 3.98u 8u)
+
+* Push-pull carrier driver (Q1 inverter + Q2/Q3 emitter follower)
+R8 RFID_125K_PWM Q1_G 100
+R6 RFID_125K_PWM 0 10k
+M1 DRV_PRE Q1_G 0 0 AO3400A
+R9 +5V_SYS DRV_PRE 470
+Q2 +5V_SYS DRV_PRE DRV_OUT MMBT3904
+Q3 0 DRV_PRE DRV_OUT MMBT3906
+R10 DRV_OUT COIL_1 10
+
+* Series-resonant 125 kHz coil + C0G/NP0 100V tuning bank (C7+C8 populated)
+L1 COIL_1 L_INT {L_COIL}
+RCOIL L_INT TANK_NODE {R_COIL}
+C7 TANK_NODE 0 6.8n
+C8 TANK_NODE 0 1.5n
+* DNP fine-tune slots:
+* C9  TANK_NODE 0 470p
+* C10 TANK_NODE 0 220p
+* C11 TANK_NODE 0 100p
+
+* Simulated EM4100 tag load modulation (2 kHz Manchester envelope ~18% dip)
+VTAG TAG_SW 0 PULSE(0 5 1m 10u 10u 250u 500u)
+RTAG TANK_NODE TAG_SW 0 ; (replace with behavioral switch S_TAG in ngspice/LTspice)
+
+* Emulation stage (Q4 + D4 blocks negative swing)
+R12 RFID_EMU_MOD Q4_G 100
+R7 RFID_EMU_MOD 0 10k
+VEMU RFID_EMU_MOD 0 DC 0
+M4 EMU_D Q4_G 0 0 AO3400A
+D4 EMU_R EMU_D B5819W
+R11 TANK_NODE EMU_R 100
+
+* Envelope detector + 0.236x voltage divider + 3.3V clamp (BAT54S)
+R13 TANK_NODE DET_IN 1k
+D5A 0 DET_IN BAT54
+D5B DET_IN ENV_RAW BAT54
+C12 ENV_RAW 0 4.7n
+R14 ENV_RAW 0 100k
+R15 ENV_RAW ENV_CLAMP 22k
+R23 ENV_CLAMP 0 6.8k
+D6A 0 ENV_CLAMP BAT54
+D6B ENV_CLAMP +3V3_AUX BAT54
+
+* Virtual 1.65V mid-rail reference
+R16 +3V3_AUX VREF 10k
+R17 VREF 0 10k
+C13 VREF 0 100n
+
+* AC-coupled 10x amplifier (LMV358, f_hp=72Hz, f_lp=33.8kHz)
+C14 ENV_CLAMP AMP_HP 220n
+R18 AMP_HP AMP_INN 10k
+R19 AMP_INN AMP_OUT 100k
+C16 AMP_INN AMP_OUT 47p
+EAMP AMP_OUT 0 VALUE={LIMIT(1.65 + 10*(V(VREF)-V(AMP_INN)), 0, 3.3)}
+
+* Hysteresis comparator (LM393, ~70 mV)
+R21 AMP_OUT CMP_INP 1k
+R20 CMP_INP RFID_DEMOD_RX 47k
+R22 +3V3_AUX RFID_DEMOD_RX 4.7k
+BCMP RFID_DEMOD_RX 0 V={IF(V(CMP_INP) > V(VREF), 3.3, 0)}
+
+* Simplified device models
+.model BAT54 D(Is=1e-7 N=1.05 Rs=2.5 Cjo=10p BV=30)
+.model B5819W D(Is=5e-6 N=1.08 Rs=0.3 Cjo=60p BV=40)
+.model AO3400A NMOS(Vto=1.05 Kp=15 Rd=0.02 Rs=0.02)
+.model MMBT3904 NPN(Bf=180 Is=1e-14 Vaf=100)
+.model MMBT3906 PNP(Bf=150 Is=1e-14 Vaf=100)
+
+* Analyses:
+.ac dec 200 50k 250k
+.tran 200n 12m 8m 200n
+.end
