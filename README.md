@@ -21,12 +21,10 @@
 | Проверка | Результат |
 | --- | --- |
 | **ERC (KiCad 10)** | `0 violations` |
-| **DRC (`--schematic-parity`)** | `0 errors`, `0 warnings`, `0 schematic parity issues` |
-| **Подключение компонентов** | `169 / 169` контактных площадок разведены (в т.ч. `COIL_1`, `TANK_NODE`, `SPI`, `I2C`, `+3V3_AUX`) |
-| **3D STEP-экспорт** | Полная модель [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step) (`3.0 МБ`, все модели в формате `.step`) |
+| **DRC (`--schematic-parity`)** | `0 errors`, `0 warnings`, `0 unconnected items`, `0 schematic parity issues` |
+| **Подключение компонентов** | `169 / 169` контактных площадок + все островки заливки `GND` связаны переходными отверстиями |
+| **3D STEP-экспорт** | Полная модель [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step) (`2.9 МБ`, плоские SMD `.step`-модели без штырей на `B.Cu`) |
 | **Симуляция 125 кГц** | Python RK4 transient + AC sweep: `16 / 16` чистых фронтов на выходе компаратора |
-
-> **Примечание по заливкам:** все 169/169 выводов компонентов подключены; DRC отмечает изолированные фрагменты декоративной заливки `GND_POUR_F.Cu`, не влияющие на электрическую связность (при желании перед заказом можно вручную добавить дополнительные переходные отверстия `GND`).
 
 ---
 

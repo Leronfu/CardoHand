@@ -133,16 +133,16 @@ def embed_footprint(
         count=1,
     )
 
-    # Substitute missing SMD JST-PH 3D model with KiCad's official right-angle PH-K STEP model
+    # Substitute missing SMD JST-PH 3D model with KiCad's official right-angle SMD SH-SRSS-TB STEP scaled to exact S4B-PH-SM4-TB
+    # (1.00mm * 2.0 = 2.00mm pitch, 12.0 x 7.67 x 6.30mm, flat SMD bottom Z>=0 — ZERO THT pins poking out B.Cu!)
     if ref == "J1":
         txt = txt.replace(
             "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_S4B-PH-SM4-TB_1x04-1MP_P2.00mm_Horizontal.step",
-            "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_S4B-PH-K_1x04_P2.00mm_Horizontal.step",
+            "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.step",
         )
-        # Align PH-K pins centered on SM4-TB pads (pad 1 at -3,-2.85 -> PH-K pad 1 at 0,0)
         txt = re.sub(
-            r'(\(model\s+"[^"]*JST_PH_S4B-PH-K_1x04_P2\.00mm_Horizontal\.step"\s*\(offset\s*\(xyz\s+)0\s+0\s+0(\))',
-            r'\g<1>-3.0 -2.85 0.0\g<2>',
+            r'(\(model\s+"[^"]*JST_SH_SM04B-SRSS-TB_1x04-1MP_P1\.00mm_Horizontal\.step"[\s\S]*?\(scale\s*\(xyz\s+)[^\)]+(\)[\s\S]*?\(rotate\s*\(xyz\s+)[^\)]+(\))',
+            r'\g<1>2 1.55 2.13\g<2>0 0 180\g<3>',
             txt,
             count=1,
         )
