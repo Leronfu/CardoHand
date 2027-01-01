@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing Guide & Design Rules
+    url: https://github.com/Leronfu/CardoHand/blob/main/CONTRIBUTING.md
+    about: Learn how to propose ideas, run ERC/DRC checks, and submit pull requests.
+  - name: Legal Notice / Disclaimer
+    url: https://github.com/Leronfu/CardoHand/blob/main/LEGAL_NOTICE.md
+    about: Educational and research usage notice for CardoHand.

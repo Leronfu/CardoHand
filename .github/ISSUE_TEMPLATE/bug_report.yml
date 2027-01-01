@@ -1,0 +1,42 @@
+name: 🐞 Bug / Hardware Issue Report
+description: Report a schematic error, DRC/ERC failure, PCB clearance issue, firmware bug, or documentation mistake
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Schematic / ERC
+        - PCB Layout / DRC / Keep-outs
+        - BOM / LCSC / Footprint / 3D STEP
+        - 125 kHz RFID / Analog Front-End
+        - NRF24L01+ / SPI
+        - Grove I2C / Power
+        - Firmware / NeoSim Simulation
+        - Documentation
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Commit / Board Revision
+      placeholder: e.g. v1.3 (a16c1ef) or KiCad 10.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clearly describe the issue, including component references (e.g., U2, R9, J1) and expected vs. actual behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce / Evidence
+      description: Commands, ERC/DRC snippets, oscilloscope captures, NeoSim logs, or screenshots.

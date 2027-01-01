@@ -130,6 +130,15 @@ PCBSIM_QEMU=/Applications/NeoSim.app/Contents/Resources/ferramentas/qemu/bin/qem
 
 ---
 
+## Contributing & Ideas
+
+Ideas, hardware reviews, firmware improvements, enclosure designs, and bug reports are welcome!
+- Suggest an idea: open an issue using **[Feature / Hardware Idea](.github/ISSUE_TEMPLATE/feature_idea.yml)**
+- Report a bug: **[Bug / Hardware Issue Report](.github/ISSUE_TEMPLATE/bug_report.yml)**
+- Guidelines & DRC/ERC checklist: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+---
+
 ## Licenses
 
 - **Software, scripts, simulation, and firmware** (`scripts/`, `simulation/`, `*.py`, `firmware/`): **[GNU General Public License v3.0 or later (`GPL-3.0-or-later`)](LICENSE)**.

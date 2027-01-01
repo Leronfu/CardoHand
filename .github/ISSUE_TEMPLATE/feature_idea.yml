@@ -1,0 +1,60 @@
+name: 💡 Feature / Hardware Idea
+description: Suggest an improvement, new module, schematic tweak, firmware feature, or enclosure idea for CardoHand
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea for **CardoHand**! Please fill out the fields below so contributors can evaluate and discuss it quickly.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Hardware / Schematic / PCB
+        - 125 kHz LF RFID / Coil
+        - 2.4 GHz RF (NRF24L01+)
+        - MCU / Power / Grove Host Link
+        - Firmware / Cardputer Zero Integration
+        - Mechanics / 3D Models / Enclosure
+        - Simulation / Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Goal
+      description: What limitation does this solve, or what capability would it add?
+      placeholder: Example — Add ESD protection on J1 Grove pins to protect the ESP32-C3 during hot-plugging.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe your idea in as much detail as you have (parts, schematic changes, pin assignments, software API, etc.).
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Impact on CardoHand Design Constraints
+      description: Check all that apply (approximate is fine).
+      options:
+        - label: Fits within the 78.0 × 49.0 mm 2-layer JLCPCB outline
+        - label: Keeps B.Cu (host-facing side) flat with 0 components
+        - label: Preserves M2 mounting holes H1=(25, 2) / H2=(53, 2) and left-edge Grove J1
+        - label: Avoids ESP32-C3 strapping pins (GPIO2, GPIO8, GPIO9) and 3V3 pin
+        - label: Would change BOM cost / requires new LCSC part numbers
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or References
+      description: Optional links to datasheets, similar open-hardware projects, or alternative approaches.
