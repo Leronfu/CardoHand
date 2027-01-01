@@ -11,5 +11,3 @@ By accessing and using this repository, you agree to:
 Neither the authors nor contributors shall be held liable for any damages, direct or indirect, resulting from the misuse or unauthorized application of the knowledge contained herein. Always act mindfully, ethically, and within the boundaries of the law.
 
 ---
-
-*Source template: [`swisskyrepo/PayloadsAllTheThings/DISCLAIMER.md`](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/DISCLAIMER.md) (MIT License, Copyright (c) 2019 Swissky).*
