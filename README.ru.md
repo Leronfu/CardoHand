@@ -9,7 +9,7 @@
 Компактная **2-слойная плата расширения (`78.0 × 49.0 мм`, FR-4, 1.6 мм, JLCPCB)** для **M5Stack Cardputer Zero**, объединяющая:
 1. **ESP32-C3 Super Mini** (SMD-монтаж, связь с хостом по I2C через боковой Grove `HY2.0-4P`)
 2. **NRF24L01+ 8-pin** (2.4 ГГц, монтаж в `Ø1.0 мм` PTH с обрезкой выводов заподлицо со стороны `B.Cu`)
-3. **125 кГц LF RFID** (чтение/запись/эмуляция EM4100 / HID Prox / Indala) с **2-слойной планарной спиральной PCB-катушкой** (`36 × 30 мм`, 80 витков `CW/CW`)
+3. **125 кГц LF RFID** с **2-слойной планарной спиральной PCB-катушкой** (`36 × 30 мм`, 80 витков `CW/CW`)
 4. **Независимое питание `3.3 В` (`AP2112K-3.3`, 600 мА)** и **защита от обратного питания (`B5819W`)** при прошивке по USB-C
 
 ![CardoHand v1.3 Top 3D Render](jlcpcb/renders/pcb_3d_top.png)
@@ -18,14 +18,14 @@
 
 ---
 
-## Статус проверки (v1.3 — финальная полировка)
+## Статус проверки (v1.3)
 
 | Проверка | Результат |
 | --- | --- |
 | **ERC (KiCad 10, основная + QEMU-двойник)** | `0 violations` / `0 violations` |
 | **DRC (`--schematic-parity --refill-zones`)** | `0 errors`, `0 unconnected items`, `0 schematic parity issues` (`7` `silk_edge_clearance` на библиотечной шелкографии `J1` у левого края) |
 | **BOM / CPL / `LCSC`** | `51` позиций в BOM (`0` пропущенных, `0` `CHECK_LCSC`: `C8` = `C2177076`), `56` в CPL (`0` расхождений) |
-| **Питание `ESP32_5V` (NeoSim)** | Просадка **`8.1 mV`** @ `51 mA` (было `18 mV` до усиления шины) |
+| **Питание `ESP32_5V` (NeoSim)** | Просадка **`8.1 mV`** @ `51 mA` |
 | **3D STEP-экспорт** | Полная модель [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step) (`5.2 МБ`, включая THT `J1` и внешний модуль `NRF24L01+PA+LNA`) |
 | **Симуляция 125 кГц** | Python RK4 transient + AC sweep: `16 / 16` чистых фронтов на выходе компаратора |
 
@@ -124,27 +124,11 @@ PCBSIM_QEMU=/Applications/NeoSim.app/Contents/Resources/ferramentas/qemu/bin/qem
 
 > В **NeoSim 0.1.0** встроенный QEMU (`qemu-system-xtensa`) запускает классический ESP32, ESP32-S3 и STM32, но пока не эмулирует **ESP32-C3 (RISC-V)**. Двойник в `simulation/neosim_esp32/` позволяет реально исполнить тестовую прошивку (`env = esp32-neosim`) в QEMU прямо на меди CardoHand. SPI-ведомого `NRF24L01+` в QEMU нет, а для `Wire.begin()` нужны внешние pull-up резисторы на `SDA/SCL`.
 
----
-
-## Полная пересборка из скриптов
-
-Требуются **KiCad 10** (`kicad-cli`) и **Python 3.9+** (`numpy` для расчёта индуктивности):
-
-```bash
-python3 scripts/generate_footprints.py
-python3 scripts/generate_schematic.py
-kicad-cli sch erc --format json --output /tmp/erc.json CardoFlipMultiBoard.kicad_sch
-python3 scripts/build_pcb.py
-python3 scripts/autoroute_2l.py
-kicad-cli pcb drc --schematic-parity --refill-zones --save-board --format json --output /tmp/drc.json CardoFlipMultiBoard.kicad_pcb
-python3 scripts/simulate_rfid_125khz.py
-```
 
 ---
 
-## Лицензии (строгий copyleft)
+## Лицензии
 
-Чтобы все производные разработки (как аппаратные, так и программные) оставались открытыми:
 - **Программное обеспечение, скрипты, симуляция и будущие прошивки** (`scripts/`, `simulation/`, `*.py`, `firmware/`): **[GNU General Public License v3.0 or later (`GPL-3.0-or-later`)](LICENSE)**.
 - **Аппаратная часть, схемы, PCB и собственные 3D-модели** (`*.kicad_*`, `Custom.kicad_sym`, `footprints.pretty/`, `jlcpcb/`, `mechanics.md`): **[CERN Open Hardware Licence Version 2 — Strongly Reciprocal (`CERN-OHL-S-2.0`)](LICENSE-HARDWARE)**.
 - Сторонние 3D-модели и шаблоны перечислены в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -155,4 +139,4 @@ python3 scripts/simulate_rfid_125khz.py
 
 Материалы данного репозитория (схемы, PCB, прошивки, скрипты) предназначены **исключительно для образовательных и исследовательских целей**. Автор и контрибьюторы **не несут ответственности** за любое неправомерное или неавторизованное использование данной платы и сопутствующего ПО.
 
-Полный текст: [LEGAL_NOTICE.md](LEGAL_NOTICE.md) *(шаблон [`swisskyrepo/PayloadsAllTheThings/DISCLAIMER.md`](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/DISCLAIMER.md), MIT License)*.
+Полный текст: [LEGAL_NOTICE.md](LEGAL_NOTICE.md).
