@@ -143,3 +143,11 @@ python3 scripts/simulate_rfid_125khz.py
 - **Программное обеспечение, скрипты, симуляция и будущие прошивки** (`scripts/`, `simulation/`, `*.py`, firmware): **[GNU General Public License v3.0 or later (`GPL-3.0-or-later`)](LICENSE)**.
 - **Аппаратная часть, схемы, PCB и собственные 3D-модели** (`*.kicad_*`, `Custom.kicad_sym`, `footprints.pretty/`, `jlcpcb/`, `mechanics.md`): **[CERN Open Hardware Licence Version 2 — Strongly Reciprocal (`CERN-OHL-S-2.0`)](LICENSE-HARDWARE)**.
 - Сторонние 3D-модели перечислены в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+
+## Legal Notice / Отказ от ответственности
+
+Материалы данного репозитория (схемы, PCB, прошивки, скрипты) предназначены **исключительно для образовательных и исследовательских целей**. Автор и контрибьюторы **не несут ответственности** за любое неправомерное или неавторизованное использование данной платы и сопутствующего ПО.
+
+Полный текст: [LEGAL_NOTICE.md](LEGAL_NOTICE.md) *(шаблон [`swisskyrepo/PayloadsAllTheThings/DISCLAIMER.md`](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/DISCLAIMER.md), MIT License)*.

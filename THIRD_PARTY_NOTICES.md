@@ -14,3 +14,7 @@ This repository contains the following externally sourced 3D STEP models under `
    - Referenced via `${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/` (not copied into this repository).
    - Source: KiCad Official 3D Library (`https://gitlab.com/kicad/libraries/kicad-packages3D`)
    - License: **CC-BY-SA-4.0** (with KiCad library exception)
+
+4. **`LEGAL_NOTICE.md`**
+   - Source template: `https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/DISCLAIMER.md`
+   - License: **MIT License** (Copyright (c) 2019 Swissky)
