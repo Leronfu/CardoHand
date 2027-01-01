@@ -9,7 +9,7 @@
 A compact **2-layer expansion PCB (`78.0 × 49.0 mm`, FR-4, 1.6 mm, JLCPCB)** for **M5Stack Cardputer Zero**, integrating:
 1. **ESP32-C3 Super Mini** (flat SMD mount, host communication over I2C via the left-edge Grove `HY2.0-4P` connector)
 2. **NRF24L01+ 8-pin** (2.4 GHz transceiver, `Ø1.0 mm` PTH mounting with pins trimmed flush on `B.Cu`)
-3. **125 kHz LF RFID** (read / write / emulate EM4100 / HID Prox / Indala) with a **2-layer planar spiral PCB coil** (`36 × 30 mm`, 80 turns `CW/CW`)
+3. **125 kHz LF RFID** with a **2-layer planar spiral PCB coil** (`36 × 30 mm`, 80 turns `CW/CW`)
 4. **Dedicated `3.3 V` supply (`AP2112K-3.3`, 600 mA)** and **back-feed protection (`B5819W`)** when flashing over USB-C
 
 ![CardoHand v1.3 Top 3D Render](jlcpcb/renders/pcb_3d_top.png)
@@ -18,14 +18,14 @@ A compact **2-layer expansion PCB (`78.0 × 49.0 mm`, FR-4, 1.6 mm, JLCPCB)** fo
 
 ---
 
-## Verification Status (v1.3 — Final Polish)
+## Verification Status (v1.3)
 
 | Check | Result |
 | --- | --- |
 | **ERC (KiCad 10, main + QEMU twin)** | `0 violations` / `0 violations` |
 | **DRC (`--schematic-parity --refill-zones`)** | `0 errors`, `0 unconnected items`, `0 schematic parity issues` (`7` `silk_edge_clearance` warnings on library silkscreen of flush-mounted `J1`) |
 | **BOM / CPL / `LCSC`** | `51` BOM parts (`0` missing, `0` `CHECK_LCSC`: `C8` = `C2177076`), `56` CPL entries (`0` mismatches) |
-| **`ESP32_5V` rail drop (NeoSim)** | **`8.1 mV`** @ `51 mA` (reduced from `18 mV` after widening the power bus) |
+| **`ESP32_5V` rail drop (NeoSim)** | **`8.1 mV`** @ `51 mA` |
 | **3D STEP export** | Full model [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step) (`5.2 MB`, including THT `J1` and external-antenna `NRF24L01+PA+LNA` module) |
 | **125 kHz simulation** | Python RK4 transient + AC sweep: `16 / 16` clean comparator edges |
 
@@ -126,25 +126,8 @@ PCBSIM_QEMU=/Applications/NeoSim.app/Contents/Resources/ferramentas/qemu/bin/qem
 
 ---
 
-## Full Rebuild from Scripts
+## Licenses
 
-Requires **KiCad 10** (`kicad-cli`) and **Python 3.9+** (`numpy` for inductance calculation):
-
-```bash
-python3 scripts/generate_footprints.py
-python3 scripts/generate_schematic.py
-kicad-cli sch erc --format json --output /tmp/erc.json CardoFlipMultiBoard.kicad_sch
-python3 scripts/build_pcb.py
-python3 scripts/autoroute_2l.py
-kicad-cli pcb drc --schematic-parity --refill-zones --save-board --format json --output /tmp/drc.json CardoFlipMultiBoard.kicad_pcb
-python3 scripts/simulate_rfid_125khz.py
-```
-
----
-
-## Licenses (Strong Copyleft)
-
-To keep all derivative hardware and software open:
 - **Software, scripts, simulation, and firmware** (`scripts/`, `simulation/`, `*.py`, `firmware/`): **[GNU General Public License v3.0 or later (`GPL-3.0-or-later`)](LICENSE)**.
 - **Hardware, schematics, PCB, and original 3D/CAD assets** (`*.kicad_*`, `Custom.kicad_sym`, `footprints.pretty/`, `jlcpcb/`, `mechanics.md`): **[CERN Open Hardware Licence Version 2 — Strongly Reciprocal (`CERN-OHL-S-2.0`)](LICENSE-HARDWARE)**.
 - Third-party 3D models and templates are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -155,4 +138,4 @@ To keep all derivative hardware and software open:
 
 The materials in this repository (schematics, PCB layouts, firmware, scripts) are provided **strictly for educational and research purposes**. The author and contributors **disclaim all responsibility** for any misuse, damage, or unauthorized application of this hardware and accompanying software.
 
-Full text: [LEGAL_NOTICE.md](LEGAL_NOTICE.md) *(template from [`swisskyrepo/PayloadsAllTheThings/DISCLAIMER.md`](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/DISCLAIMER.md), MIT License)*.
+Full text: [LEGAL_NOTICE.md](LEGAL_NOTICE.md).
