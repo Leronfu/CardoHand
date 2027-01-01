@@ -1,0 +1,27 @@
+formato = "cenarios"
+versao = 1
+projeto = "CardoHand_ESP32_Emu.pcb_sim"
+duracao_s = 3
+
+[[cenario]]
+nome = "Classic ESP32 QEMU boots CardoHand firmware and checks rails + LED"
+duracao_s = 2
+
+[[cenario.espera]]
+serie = "(CardoHand v1\\.3\\+ Hardware Self-Test Firmware)"
+vezes = 1
+
+[[cenario.espera]]
+tensao = "+3V3_AUX"
+min_v = 3.15
+max_v = 3.45
+
+[[cenario.espera]]
+tensao = "VREF"
+min_v = 1.55
+max_v = 1.75
+
+[[cenario.espera]]
+ref = "D3"
+campo = "aceso"
+valor = true

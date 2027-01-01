@@ -1,0 +1,87 @@
+# NeoSim Classic-ESP32 QEMU Emulation Twin for CardoHand
+# Lets you run the real test firmware (`firmware`, env = `esp32-neosim`) inside
+# NeoSim's bundled `qemu-system-xtensa -machine esp32`!
+#
+# Production ESP32-C3 hardware files in the repo root are NOT modified.
+
+formato = "pcb_sim"
+versao = 1
+nome = "CardoHand (Classic ESP32 QEMU Twin)"
+notas = "Emulates ESP32-C3 Super Mini as classic ESP32 inside NeoSim QEMU to test power, NRF24, 125 kHz driver/demod, and Grove I2C."
+
+[placa]
+esquematico = "CardoHand_ESP32_Emu.kicad_sch"
+pcb = "../../CardoFlipMultiBoard.kicad_pcb"
+ligacoes = "cobre"
+
+[firmware]
+pasta = "../../firmware"
+env = "esp32-neosim"
+
+[[externo]]
+id = "J1"
+tipo = "fonte"
+conector = "J1.2"
+nome = "Cardputer Zero Grove 5V"
+ligado = true
+origem = "auto"
+
+[externo.parametros]
+tensao_v = 5.0
+corrente_max_a = 1.0
+
+[[externo]]
+id = "J1.3"
+tipo = "sinal"
+conector = "J1.3"
+nome = "GROVE_SDA (twin GPIO21)"
+ligado = true
+origem = "auto"
+
+[[externo]]
+id = "J1.4"
+tipo = "sinal"
+conector = "J1.4"
+nome = "GROVE_SCL (twin GPIO22)"
+ligado = true
+origem = "auto"
+
+# Custom part models (same datasheet specs as CardoHand.pcb_sim)
+[[peca]]
+id = "LMV358"
+tipo = "ampop"
+descricao = "Dual low-voltage rail-to-rail op-amp"
+prioridade = 120
+reconhecer.valor = ["LMV358"]
+pinos = { vcc = ["#8"], vee = ["#4"] }
+unidades = [{ mais = ["#3"], menos = ["#2"], saida = ["#1"] }, { mais = ["#5"], menos = ["#6"], saida = ["#7"] }]
+eletrico = { gbw_hz = 1.0e6, slew_v_us = 1.0, ganho_malha_aberta = 1.0e5, queda_alta_v = 0.065, queda_baixa_v = 0.065, r_saida_ohm = 50, i_q_a = 210e-6, v_max_alim_v = 5.5 }
+
+[[peca]]
+id = "ESP32_EMU_CLASSIC"
+tipo = "mcu"
+descricao = "Classic ESP32 emulation twin for CardoHand ESP32-C3 Super Mini"
+prioridade = 140
+reconhecer.valor = ["ESP32_EMU_CLASSIC"]
+pinos = { alimentacao = ["3V3"], massa = ["GND"], entrada = ["5V"] }
+
+[peca.eletrico]
+v_io_v = 3.3
+r_saida_ohm = 25
+i_rec_a = 0.02
+i_max_a = 0.04
+v_max_pino_v = 3.6
+v_min_alim_v = 3.0
+v_max_alim_v = 3.6
+i_pico_a = 0.5
+i_ativo_a = 0.05
+regulador = { vout_v = 3.3, dropout_v = 0.3, i_max_a = 0.5 }
+
+[[peca]]
+id = "NRF24L01Plus_2x4"
+tipo = "ci"
+descricao = "NRF24L01+ 2.4 GHz transceiver module (8-pin)"
+prioridade = 120
+reconhecer.valor = ["NRF24L01\\+_2x4", "NRF24L01\\+"]
+pinos = { vcc = ["VCC", "#2"], gnd = ["GND", "#1"] }
+eletrico = { v_max_alim_v = 3.6, icc_a = 0.0135 }

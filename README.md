@@ -62,12 +62,12 @@ Strapping-пины `GPIO2`, `GPIO8`, `GPIO9` и вывод `3V3` **не подк
 | --- | --- | --- | --- |
 | `GPIO0` | `9` | `RFID_EMU_MOD` | Управление MOSFET эмуляции `Q4` |
 | `GPIO1` | `10` | `RFID_DEMOD_RX` | Выход компаратора демодулятора `U5A` |
-| `GPIO3` | `11` | `RFID_125K_PWM` | Несущая 125 кГц на драйвер `Q1/Q2/Q3` |
+| `GPIO3` | `12` | `RFID_125K_PWM` | Несущая 125 кГц на драйвер `Q1/Q2/Q3` |
 | `GPIO4` | `13` | `NRF_SCK` | SPI SCK для `NRF24L01+` |
 | `GPIO5` | `1` | `NRF_MISO` | SPI MISO |
 | `GPIO6` | `2` | `NRF_MOSI` | SPI MOSI |
 | `GPIO7` | `3` | `NRF_CSN` | SPI Chip Select |
-| `GPIO10` | `4` | `NRF_CE` | NRF24 Chip Enable |
+| `GPIO10` | `6` | `NRF_CE` | NRF24 Chip Enable |
 | `GPIO20` | `7` | `GROVE_SDA` | Хост-связь I2C SDA |
 | `GPIO21` | `8` | `GROVE_SCL` | Хост-связь I2C SCL |
 
@@ -100,17 +100,24 @@ Strapping-пины `GPIO2`, `GPIO8`, `GPIO9` и вывод `3V3` **не подк
 ## Симуляция в NeoSim (`pcbsim`) и тестовая прошивка
 
 Проект полностью подготовлен к проверке и симуляции в **NeoSim** (`pcbsim`):
-- Файл проекта: [CardoHand.pcb_sim](CardoHand.pcb_sim) (`65 / 65` распознанных компонентов с моделями `LMV358`, `ESP32-C3_SuperMini`, `NRF24L01Plus_2x4`)
-- Автоматические сценарии: [CardoHand.cenarios.toml](CardoHand.cenarios.toml)
-- Тестовая прошивка PlatformIO/Arduino: [firmware/src/main.cpp](firmware/src/main.cpp) и руководство [firmware/README.md](firmware/README.md)
+- Файл проекта (реальный `ESP32-C3`): [CardoHand.pcb_sim](CardoHand.pcb_sim) (`65 / 65` распознанных компонентов, просадка `ESP32_5V` снижена с `18 мВ` до **`8.5 мВ`** @ `51 мА`)
+- Автоматические сценарии: [CardoHand.cenarios.toml](CardoHand.cenarios.toml) (`2/2 PASS`)
+- **Эмуляция прошивки через классический ESP32 (QEMU-двойник):** [simulation/neosim_esp32/CardoHand_ESP32_Emu.pcb_sim](simulation/neosim_esp32/CardoHand_ESP32_Emu.pcb_sim) (пересобирается скриптом [scripts/build_neosim_esp32_twin.py](scripts/build_neosim_esp32_twin.py); использует **реальную** разводку меди `CardoFlipMultiBoard.kicad_pcb`, но переназначает `U2` на классический `ESP32` с безопасными пинами под `qemu-system-xtensa -machine esp32`, **не меняя** production-файлы `ESP32-C3`)
+- Тестовая прошивка PlatformIO/Arduino: [firmware/src/main.cpp](firmware/src/main.cpp) (`esp32-c3-supermini` и `esp32-neosim`) и руководство [firmware/README.md](firmware/README.md)
 
 ```bash
+# Электрическая проверка реальной платы ESP32-C3
 pcbsim validar CardoHand.pcb_sim
 pcbsim testar-placa CardoHand.pcb_sim
 pcbsim testar CardoHand.cenarios.toml
+
+# Запуск прошивки внутри QEMU на классическом ESP32-двойнике
+PCBSIM_PIO=~/.platformio/penv/bin/pio \
+PCBSIM_QEMU=/Applications/NeoSim.app/Contents/Resources/ferramentas/qemu/bin/qemu-system-xtensa \
+/Applications/NeoSim.app/Contents/Resources/python/bin/python3 -m pcbsim testar simulation/neosim_esp32/CardoHand_ESP32_Emu.cenarios.toml
 ```
 
-> В **NeoSim 0.1.0** встроенный QEMU (`qemu-system-xtensa`) запускает классический ESP32, ESP32-S3 и STM32, но пока не эмулирует **ESP32-C3 (RISC-V)** — поэтому в NeoSim проверяется вся остальная плата с ручным управлением выводами `U2` (плюс в [firmware/platformio.ini](firmware/platformio.ini) добавлено окружение `esp32s3-neosim` для сухого прогона логики).
+> В **NeoSim 0.1.0** встроенный QEMU (`qemu-system-xtensa`) запускает классический ESP32, ESP32-S3 и STM32, но пока не эмулирует **ESP32-C3 (RISC-V)**. Двойник в `simulation/neosim_esp32/` позволяет реально исполнить тестовую прошивку (`env = esp32-neosim`) в QEMU прямо на меди CardoHand. Для аналоговой петли `125 кГц` требуется `brew install libngspice`; SPI-ведомого `NRF24L01+` в QEMU нет.
 
 ---
 

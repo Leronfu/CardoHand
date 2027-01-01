@@ -39,6 +39,19 @@ static constexpr int PIN_NRF_CSN       = 10;
 static constexpr int PIN_NRF_CE        = 9;
 static constexpr int PIN_GROVE_SDA     = 8;
 static constexpr int PIN_GROVE_SCL     = 7;
+#elif defined(CARDOHAND_NEOSIM_ESP32)
+// Safe remapping for NeoSim classic ESP32 QEMU twin (simulation/neosim_esp32/)
+// Avoids internal flash pins GPIO6-11 and UART0 Serial pins GPIO1/GPIO3!
+static constexpr int PIN_RFID_EMU_MOD  = 27;  // twin U2.9  -> R12 -> Q4
+static constexpr int PIN_RFID_DEMOD_RX = 25;  // twin U2.10 <- U5A LM393
+static constexpr int PIN_RFID_125K_PWM = 26;  // twin U2.12 -> R8  -> Q1/Q2/Q3
+static constexpr int PIN_NRF_SCK       = 14;  // twin U2.13 -> U3.5
+static constexpr int PIN_NRF_MISO      = 12;  // twin U2.1  <- U3.7
+static constexpr int PIN_NRF_MOSI      = 13;  // twin U2.2  -> U3.6
+static constexpr int PIN_NRF_CSN       = 15;  // twin U2.3  -> U3.4
+static constexpr int PIN_NRF_CE        = 4;   // twin U2.6  -> U3.3
+static constexpr int PIN_GROVE_SDA     = 21;  // twin U2.7  <-> J1.3
+static constexpr int PIN_GROVE_SCL     = 22;  // twin U2.8  <-> J1.4
 #else
 // Exact CardoHand ESP32-C3 Super Mini pinout (GPIO2, GPIO8, GPIO9 left NC!)
 static constexpr int PIN_RFID_EMU_MOD  = 0;   // U2.9  -> R12 -> Q4
@@ -308,6 +321,8 @@ void setup() {
     Serial.println("\nCardoHand v1.3+ Hardware Self-Test Firmware");
 #ifdef CARDOHAND_NEOSIM_DRYRUN
     Serial.println("Build mode: ESP32-S3 NeoSim QEMU dry-run");
+#elif defined(CARDOHAND_NEOSIM_ESP32)
+    Serial.println("Build mode: Classic ESP32 NeoSim QEMU twin (simulation/neosim_esp32)");
 #else
     Serial.println("Build mode: ESP32-C3 Super Mini (real hardware)");
 #endif
