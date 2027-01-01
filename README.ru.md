@@ -12,6 +12,8 @@
 3. **125 кГц LF RFID** с **2-слойной планарной спиральной PCB-катушкой** (`36 × 30 мм`, 80 витков `CW/CW`)
 4. **Независимое питание `3.3 В` (`AP2112K-3.3`, 600 мА)** и **защита от обратного питания (`B5819W`)** при прошивке по USB-C
 
+![CardoHand v1.3 Isometric 3D Render](jlcpcb/renders/pcb_3d_iso.png)
+
 ![CardoHand v1.3 Top 3D Render](jlcpcb/renders/pcb_3d_top.png)
 
 ![CardoHand v1.3 Bottom 3D Render](jlcpcb/renders/pcb_3d_bottom.png)

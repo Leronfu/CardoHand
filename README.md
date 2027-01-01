@@ -12,6 +12,8 @@ A compact **2-layer expansion PCB (`78.0 × 49.0 mm`, FR-4, 1.6 mm, JLCPCB)** fo
 3. **125 kHz LF RFID** with a **2-layer planar spiral PCB coil** (`36 × 30 mm`, 80 turns `CW/CW`)
 4. **Dedicated `3.3 V` supply (`AP2112K-3.3`, 600 mA)** and **back-feed protection (`B5819W`)** when flashing over USB-C
 
+![CardoHand v1.3 Isometric 3D Render](jlcpcb/renders/pcb_3d_iso.png)
+
 ![CardoHand v1.3 Top 3D Render](jlcpcb/renders/pcb_3d_top.png)
 
 ![CardoHand v1.3 Bottom 3D Render](jlcpcb/renders/pcb_3d_bottom.png)
