@@ -23,3 +23,6 @@ Thumbs.db
 # NeoSim / PlatformIO local outputs
 .pcbsim/
 firmware/.pio/
+
+# KiCad plugin logs
+*_missing3Dmodels.txt
