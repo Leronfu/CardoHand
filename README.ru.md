@@ -12,6 +12,8 @@
 3. **125 кГц LF RFID** с **2-слойной планарной спиральной PCB-катушкой** (`36 × 30 мм`, 80 витков `CW/CW`)
 4. **Независимое питание `3.3 В` (`AP2112K-3.3`, 600 мА)** и **защита от обратного питания (`B5819W`)** при прошивке по USB-C
 
+![CardoHand v1.3 Mounted on M5Stack Cardputer Zero](jlcpcb/renders/cardohand_mounted_render.png)
+
 ![CardoHand v1.3 Isometric 3D Render](jlcpcb/renders/pcb_3d_iso.png)
 
 ![CardoHand v1.3 Top 3D Render](jlcpcb/renders/pcb_3d_top.png)
@@ -27,7 +29,7 @@
 | **ERC (KiCad 10, основная + QEMU-двойник)** | `0 violations` / `0 violations` |
 | **DRC (`--schematic-parity --refill-zones`)** | `0 errors`, `0 unconnected items`, `0 schematic parity issues` (`7` `silk_edge_clearance` на библиотечной шелкографии `J1` у левого края) |
 | **BOM / CPL / `LCSC`** | `51` позиций в BOM (`0` пропущенных, `0` `CHECK_LCSC`: `C8` = `C2177076`), `56` в CPL (`0` расхождений) |
-| **Питание `ESP32_5V` (NeoSim)** | Просадка **`8.1 mV`** @ `51 mA` |
+| **Питание `ESP32_5V` (NeoSim)** | Просадка **`7.1 mV`** @ `51 mA` |
 | **3D STEP-экспорт** | Полная модель [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step) (`5.2 МБ`, включая THT `J1` и внешний модуль `NRF24L01+PA+LNA`) |
 | **Симуляция 125 кГц** | Python RK4 transient + AC sweep: `16 / 16` чистых фронтов на выходе компаратора |
 
@@ -107,7 +109,7 @@ Strapping-пины `GPIO2`, `GPIO8`, `GPIO9` и вывод `3V3` **не подк
 ## Симуляция в NeoSim (`pcbsim`) и тестовая прошивка
 
 Проект полностью подготовлен к проверке и симуляции в **NeoSim** (`pcbsim`):
-- Файл проекта (реальный `ESP32-C3`): [CardoHand.pcb_sim](CardoHand.pcb_sim) (`65 / 65` распознанных компонентов, просадка `ESP32_5V` снижена с `18 мВ` до **`8.1 мВ`** @ `51 мА`)
+- Файл проекта (реальный `ESP32-C3`): [CardoHand.pcb_sim](CardoHand.pcb_sim) (`65 / 65` распознанных компонентов, просадка `ESP32_5V` снижена с `18 мВ` до **`7.1 мВ`** @ `51 мА`)
 - Автоматические сценарии: [CardoHand.cenarios.toml](CardoHand.cenarios.toml) *(сценарий пассивов проходит; при установленном `libngspice` transient-тест шин питания сейчас упирается во внутреннюю ошибку сходимости NeoSim `sw_u1_en` при `t = 501 ns`, в DC-режиме все шины и `D3` в норме)*
 - **Эмуляция прошивки через классический ESP32 (QEMU-двойник):** [simulation/neosim_esp32/CardoHand_ESP32_Emu.pcb_sim](simulation/neosim_esp32/CardoHand_ESP32_Emu.pcb_sim) (пересобирается скриптом [scripts/build_neosim_esp32_twin.py](scripts/build_neosim_esp32_twin.py); использует **реальную** разводку меди `CardoFlipMultiBoard.kicad_pcb`, но переназначает `U2` на классический `ESP32` с безопасными пинами под `qemu-system-xtensa -machine esp32`, **не меняя** production-файлы `ESP32-C3`)
 - Тестовая прошивка PlatformIO/Arduino: [firmware/src/main.cpp](firmware/src/main.cpp) (`esp32-c3-supermini` и `esp32-neosim`) и руководство [firmware/README.md](firmware/README.md)
