@@ -16,14 +16,15 @@
 
 ---
 
-## Статус проверки (v1.3)
+## Статус проверки (v1.3 — финальная полировка)
 
 | Проверка | Результат |
 | --- | --- |
-| **ERC (KiCad 10)** | `0 violations` |
-| **DRC (`--schematic-parity`)** | `0 errors`, `0 warnings`, `0 unconnected items`, `0 schematic parity issues` |
-| **Подключение компонентов** | `169 / 169` контактных площадок + все островки заливки `GND` связаны переходными отверстиями |
-| **3D STEP-экспорт** | Полная модель [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step) (`2.9 МБ`, плоские SMD `.step`-модели без штырей на `B.Cu`) |
+| **ERC (KiCad 10, основная + QEMU-двойник)** | `0 violations` / `0 violations` |
+| **DRC (`--schematic-parity --refill-zones`)** | `0 errors`, `0 unconnected items`, `0 schematic parity issues` (`7` `silk_edge_clearance` на библиотечной шелкографии `J1` у левого края) |
+| **BOM / CPL / `LCSC`** | `51` позиций в BOM (`0` пропущенных, `0` `CHECK_LCSC`: `C8` = `C2177076`), `56` в CPL (`0` расхождений) |
+| **Питание `ESP32_5V` (NeoSim)** | Просадка **`8.1 mV`** @ `51 mA` (было `18 mV` до усиления шины) |
+| **3D STEP-экспорт** | Полная модель [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step) (`5.2 МБ`, включая THT `J1` и внешний модуль `NRF24L01+PA+LNA`) |
 | **Симуляция 125 кГц** | Python RK4 transient + AC sweep: `16 / 16` чистых фронтов на выходе компаратора |
 
 ---
@@ -41,7 +42,9 @@
 
 ---
 
-## Интерфейс с Cardputer Zero (Grove `J1`, HY2.0-4P, левый край)
+## Интерфейс с Cardputer Zero (Grove `J1`, HY2.0-4P THT, левый край)
+
+Разъём `J1` — **выводной (THT) угловой** `JST_PH_S4B-PH-K_1x04_P2.00mm_Horizontal` (`Ø0.75 мм` PTH, `LCSC C160235` / `S4B-PH-KL(LF)(SN)`, совместим по шагу `2.00 мм` с `HY2.0-4P` Grove; выводы со стороны `B.Cu` подрезаются заподлицо).
 
 | Пин | Цепь | Назначение |
 | --- | --- | --- |
@@ -90,7 +93,7 @@ Strapping-пины `GPIO2`, `GPIO8`, `GPIO9` и вывод `3V3` **не подк
 ## Файлы для производства (JLCPCB)
 
 - Gerber + Drill ZIP: [jlcpcb/CardoFlipMultiBoard_JLCPCB_Gerbers.zip](jlcpcb/CardoFlipMultiBoard_JLCPCB_Gerbers.zip)
-- BOM (JLCPCB): [jlcpcb/CardoFlipMultiBoard_BOM_JLCPCB.csv](jlcpcb/CardoFlipMultiBoard_BOM_JLCPCB.csv) *(проверьте актуальный LCSC-код для `C8 = 1.5 nF 100V C0G 0805`, помечен `CHECK_LCSC`)*
+- BOM (JLCPCB): [jlcpcb/CardoFlipMultiBoard_BOM_JLCPCB.csv](jlcpcb/CardoFlipMultiBoard_BOM_JLCPCB.csv) *(все LCSC-коды заполнены, включая `C8 = C2177076` — TDK `CGA4C2NP02A152J060AA`, `1.5 nF 100V C0G 0805`)*
 - CPL (Pick & Place, верх): [jlcpcb/CardoFlipMultiBoard_CPL_JLCPCB.csv](jlcpcb/CardoFlipMultiBoard_CPL_JLCPCB.csv)
 - 3D STEP платы: [jlcpcb/CardoFlipMultiBoard.step](jlcpcb/CardoFlipMultiBoard.step)
 - Схема PDF: [jlcpcb/renders/CardoFlipMultiBoard_schematic.pdf](jlcpcb/renders/CardoFlipMultiBoard_schematic.pdf)
@@ -100,7 +103,7 @@ Strapping-пины `GPIO2`, `GPIO8`, `GPIO9` и вывод `3V3` **не подк
 ## Симуляция в NeoSim (`pcbsim`) и тестовая прошивка
 
 Проект полностью подготовлен к проверке и симуляции в **NeoSim** (`pcbsim`):
-- Файл проекта (реальный `ESP32-C3`): [CardoHand.pcb_sim](CardoHand.pcb_sim) (`65 / 65` распознанных компонентов, просадка `ESP32_5V` снижена с `18 мВ` до **`8.5 мВ`** @ `51 мА`)
+- Файл проекта (реальный `ESP32-C3`): [CardoHand.pcb_sim](CardoHand.pcb_sim) (`65 / 65` распознанных компонентов, просадка `ESP32_5V` снижена с `18 мВ` до **`8.1 мВ`** @ `51 мА`)
 - Автоматические сценарии: [CardoHand.cenarios.toml](CardoHand.cenarios.toml) (`2/2 PASS`)
 - **Эмуляция прошивки через классический ESP32 (QEMU-двойник):** [simulation/neosim_esp32/CardoHand_ESP32_Emu.pcb_sim](simulation/neosim_esp32/CardoHand_ESP32_Emu.pcb_sim) (пересобирается скриптом [scripts/build_neosim_esp32_twin.py](scripts/build_neosim_esp32_twin.py); использует **реальную** разводку меди `CardoFlipMultiBoard.kicad_pcb`, но переназначает `U2` на классический `ESP32` с безопасными пинами под `qemu-system-xtensa -machine esp32`, **не меняя** production-файлы `ESP32-C3`)
 - Тестовая прошивка PlatformIO/Arduino: [firmware/src/main.cpp](firmware/src/main.cpp) (`esp32-c3-supermini` и `esp32-neosim`) и руководство [firmware/README.md](firmware/README.md)

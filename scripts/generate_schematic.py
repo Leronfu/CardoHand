@@ -475,12 +475,12 @@ def main():
 
     sch.place_part(
         "J1", "Connector_Generic:Conn_01x04", "HY2.0-4P_Grove",
-        "Connector_JST:JST_PH_S4B-PH-SM4-TB_1x04-1MP_P2.00mm_Horizontal",
+        "Connector_JST:JST_PH_S4B-PH-K_1x04_P2.00mm_Horizontal",
         38.10, 43.18,
         nets={"1": "GND", "2": "GROVE_5V", "3": "GROVE_SDA", "4": "GROVE_SCL"},
-        lcsc="C160404", stub=7.62,
+        lcsc="C160235", stub=7.62,
         ref_offset=(0, -8.89), val_offset=(0, 8.89),
-        desc="Right-angle SMD HY2.0-4P Grove (1:GND 2:5V 3:SDA 4:SCL)",
+        desc="Right-angle THT HY2.0-4P Grove / JST PH (1:GND 2:5V 3:SDA 4:SCL)",
     )
     sch.add_note(20.32, 58.42, "Grove Pinout: 1=GND, 2=5V, 3=SDA, 4=SCL\nI2C 3.3V logic (Left edge, Y_pcb=23.6mm)")
 
@@ -700,7 +700,7 @@ def main():
 
     tank_caps = [
         ("C7", "6.8nF_100V_C0G", "Capacitor_SMD:C_0805_2012Metric", "C2200501", False, 309.88),
-        ("C8", "1.5nF_100V_C0G", "Capacitor_SMD:C_0805_2012Metric", "CHECK_LCSC", False, 327.66),
+        ("C8", "1.5nF_100V_C0G", "Capacitor_SMD:C_0805_2012Metric", "C2177076", False, 327.66),
         ("C9", "470pF_100V_C0G", "Capacitor_SMD:C_0603_1608Metric", "C1670", True,  345.44),
         ("C10", "220pF_100V_C0G", "Capacitor_SMD:C_0603_1608Metric", "C1653", True, 363.22),
         ("C11", "100pF_100V_C0G", "Capacitor_SMD:C_0603_1608Metric", "C1634", True, 381.00),

@@ -1,5 +1,5 @@
 Ref,Value,Footprint,LCSC,DNP,Description
-J1,"HY2.0-4P_Grove","Connector_JST:JST_PH_S4B-PH-SM4-TB_1x04-1MP_P2.00mm_Horizontal","C160404","NO","Right-angle SMD HY2.0-4P Grove (1:GND 2:5V 3:SDA 4:SCL)"
+J1,"HY2.0-4P_Grove","Connector_JST:JST_PH_S4B-PH-K_1x04_P2.00mm_Horizontal","C160235","NO","Right-angle THT HY2.0-4P Grove / JST PH (1:GND 2:5V 3:SDA 4:SCL)"
 D1,"B5819W","Diode_SMD:D_SOD-123","C8598","NO","Schottky 40V 1A back-feed protection (Grove -> +5V_SYS)"
 D2,"B5819W","Diode_SMD:D_SOD-123","C8598","NO","Schottky 40V 1A USB-C isolation (+5V_SYS -> ESP32_5V)"
 JP1,"USB_AUX_PWR","Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm","","YES","Optional DNP jumper to power aux rail from USB-C on bench"
@@ -27,7 +27,7 @@ Q2,"MMBT3904","Package_TO_SOT_SMD:SOT-23","C20526","NO","Push-pull NPN high-side
 Q3,"MMBT3906","Package_TO_SOT_SMD:SOT-23","C2145","NO","Push-pull PNP low-side follower"
 R10,"10","Resistor_SMD:R_0805_2012Metric","C17415","NO","Series tank damping resistor"
 C7,"6.8nF_100V_C0G","Capacitor_SMD:C_0805_2012Metric","C2200501","NO","C0G/NP0 100V tank tuning cap"
-C8,"1.5nF_100V_C0G","Capacitor_SMD:C_0805_2012Metric","CHECK_LCSC","NO","C0G/NP0 100V tank tuning cap"
+C8,"1.5nF_100V_C0G","Capacitor_SMD:C_0805_2012Metric","C2177076","NO","C0G/NP0 100V tank tuning cap"
 C9,"470pF_100V_C0G","Capacitor_SMD:C_0603_1608Metric","C1670","YES","C0G/NP0 100V tank tuning cap"
 C10,"220pF_100V_C0G","Capacitor_SMD:C_0603_1608Metric","C1653","YES","C0G/NP0 100V tank tuning cap"
 C11,"100pF_100V_C0G","Capacitor_SMD:C_0603_1608Metric","C1634","YES","C0G/NP0 100V tank tuning cap"

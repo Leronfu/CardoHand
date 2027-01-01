@@ -15,6 +15,10 @@ This repository contains the following externally sourced 3D STEP models under `
    - Source: KiCad Official 3D Library (`https://gitlab.com/kicad/libraries/kicad-packages3D`)
    - License: **CC-BY-SA-4.0** (with KiCad library exception)
 
-4. **`LEGAL_NOTICE.md`**
+4. **`3d_models/NRF24L01L+Antenna.STEP`**
+   - User-supplied external-antenna `NRF24L01+PA+LNA` STEP model currently active on `U3` (original `NRF24L01Plus_2x4.step` is kept hidden on `U3`).
+   - License note: Upstream source/license is not documented locally — verify redistribution rights before commercial redistribution (many GrabCAD uploads default to non-commercial terms).
+
+5. **`LEGAL_NOTICE.md`**
    - Source template: `https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/DISCLAIMER.md`
    - License: **MIT License** (Copyright (c) 2019 Swissky)

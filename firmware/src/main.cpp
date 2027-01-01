@@ -97,6 +97,7 @@ static volatile uint32_t g_rx_edges      = 0;
 static volatile uint32_t g_last_edge_us  = 0;
 static volatile uint32_t g_min_pulse_us  = 0xFFFFFFFF;
 static bool              g_carrier_on    = false;
+static bool              g_i2c_ok        = false;
 
 static void IRAM_ATTR onDemodEdge() {
     uint32_t now = micros();
@@ -270,11 +271,17 @@ static void runSelfTest() {
     Serial.println("\n=== CardoHand SELF_TEST ===");
     int passed = 0;
 
-    // 1. Safe GPIO & I2C slave initialized
-    g_regs[1] |= (1 << 3);
-    Serial.printf("[I2C] Slave ready @ 0x%02X (SDA=GPIO%d, SCL=GPIO%d) -> PASS\n",
-                  I2C_SLAVE_ADDR, PIN_GROVE_SDA, PIN_GROVE_SCL);
-    passed++;
+    // 1. Safe GPIO & I2C slave status (requires host pull-ups on SDA/SCL)
+    if (g_i2c_ok) {
+        g_regs[1] |= (1 << 3);
+        Serial.printf("[I2C] Slave ready @ 0x%02X (SDA=GPIO%d, SCL=GPIO%d) -> PASS\n",
+                      I2C_SLAVE_ADDR, PIN_GROVE_SDA, PIN_GROVE_SCL);
+        passed++;
+    } else {
+        g_regs[1] &= ~(1 << 3);
+        Serial.printf("[I2C] Slave init failed @ 0x%02X (SDA=GPIO%d, SCL=GPIO%d) -> CHECK pull-ups (R1/R2 or host)\n",
+                      I2C_SLAVE_ADDR, PIN_GROVE_SDA, PIN_GROVE_SCL);
+    }
 
     // 2. NRF24L01+ SPI test
     if (testNrf24()) passed++;
@@ -344,7 +351,7 @@ void setup() {
     // Grove I2C slave (host: M5Stack Cardputer Zero)
     Wire.onReceive(onI2CReceive);
     Wire.onRequest(onI2CRequest);
-    Wire.begin(I2C_SLAVE_ADDR, PIN_GROVE_SDA, PIN_GROVE_SCL, 100000);
+    g_i2c_ok = Wire.begin(I2C_SLAVE_ADDR, PIN_GROVE_SDA, PIN_GROVE_SCL, 100000);
 
     printHelp();
     runSelfTest();

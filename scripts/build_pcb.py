@@ -133,19 +133,7 @@ def embed_footprint(
         count=1,
     )
 
-    # Substitute missing SMD JST-PH 3D model with KiCad's official right-angle SMD SH-SRSS-TB STEP scaled to exact S4B-PH-SM4-TB
-    # (1.00mm * 2.0 = 2.00mm pitch, 12.0 x 7.67 x 6.30mm, flat SMD bottom Z>=0 — ZERO THT pins poking out B.Cu!)
-    if ref == "J1":
-        txt = txt.replace(
-            "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_S4B-PH-SM4-TB_1x04-1MP_P2.00mm_Horizontal.step",
-            "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.step",
-        )
-        txt = re.sub(
-            r'(\(model\s+"[^"]*JST_SH_SM04B-SRSS-TB_1x04-1MP_P1\.00mm_Horizontal\.step"[\s\S]*?\(scale\s*\(xyz\s+)[^\)]+(\)[\s\S]*?\(rotate\s*\(xyz\s+)[^\)]+(\))',
-            r'\g<1>2 1.55 2.13\g<2>0 0 180\g<3>',
-            txt,
-            count=1,
-        )
+    # J1 uses KiCad's official THT JST_PH_S4B-PH-K_1x04_P2.00mm_Horizontal.step directly (no SMD override needed).
 
     # Update Reference and Value properties (replace existing value string)
     txt = re.sub(r'(\(property\s+"Reference"\s+)"[^"]*"', rf'\1"{ref}"', txt, count=1)
@@ -395,8 +383,8 @@ PLACEMENT: dict[str, tuple[float, float, float]] = {
     "H1": (25.00, 2.00, 0),
     "H2": (53.00, 2.00, 0),
 
-    # Side Grove HY2.0-4P (flush left edge, Y=24.60 mm; MP pad clearance = 0.35 mm >= 0.30 mm!)
-    "J1": (4.95, 24.60, 270),
+    # Side Grove HY2.0-4P THT right-angle (flush left edge, pads at X=6.35, Y=21.60/23.60/25.60/27.60 mm)
+    "J1": (6.35, 21.60, 270),
 
     # Planar 2-layer 125 kHz coil (36x30 mm, X=12.05..48.05, Y=17.0..47.0 -> clears J1, U3, and bottom!)
     "L1": (30.05, 32.00, 0),
